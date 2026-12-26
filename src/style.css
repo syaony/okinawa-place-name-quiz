@@ -1,0 +1,353 @@
+:root {
+  --sea: #0d4f63;
+  --sea-dark: #093b4b;
+  --shallow: #d3ebec;
+  --paper: #f7faf9;
+  --ink: #14292f;
+  --muted: #4d656c;
+  --line: #bfd0d2;
+  --sun: #f2b632;
+  --ok: #12704f;
+  --ng: #b3372b;
+  --mincho: 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif CJK JP', 'Noto Serif JP', serif;
+  color-scheme: light;
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Noto Sans CJK JP', 'Noto Sans JP', Meiryo, sans-serif;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+p,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ol {
+  list-style: none;
+}
+
+small {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+a {
+  color: var(--sea);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+main {
+  flex: 1;
+}
+
+button {
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--sea);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--sea);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--shallow);
+}
+
+button.primary {
+  background: var(--sea);
+  color: #fff;
+}
+
+button.primary:hover {
+  background: var(--sea-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+h1:focus {
+  outline: none;
+}
+
+/* 開始画面 */
+.start {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.start h1 {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.sample {
+  font: 600 clamp(5rem, 27vw, 9.5rem) / 1.1 var(--mincho);
+  color: var(--sea);
+}
+
+/* 出題 */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.progress ol {
+  display: flex;
+  flex: 1;
+  gap: 0.25rem;
+}
+
+.progress li {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--line);
+}
+
+.progress li.current {
+  background: var(--sun);
+}
+
+.progress li.ok {
+  background: var(--ok);
+}
+
+.progress li.ng {
+  background: var(--ng);
+}
+
+.prompt {
+  padding: 1.75rem 0 1.25rem;
+  text-align: center;
+}
+
+.area {
+  color: var(--muted);
+}
+
+.name {
+  font: 600 clamp(3.5rem, 19vw, 6.5rem) / 1.25 var(--mincho);
+}
+
+.name.long {
+  font-size: clamp(2.75rem, 14vw, 5rem);
+}
+
+.answer label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+
+.answer input {
+  width: 100%;
+  height: 3.5rem;
+  padding: 0 1rem;
+  border: 2px solid var(--sea);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 1.375rem;
+}
+
+.error {
+  min-height: 1.7em;
+  color: var(--ng);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.75rem;
+}
+
+.actions button {
+  padding-inline: 0.5rem;
+}
+
+/* 正解表示 */
+.reveal {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.verdict {
+  text-align: center;
+}
+
+.judge {
+  font-weight: 700;
+}
+
+.verdict.ok .judge {
+  color: var(--ok);
+}
+
+.verdict.ng .judge {
+  color: var(--ng);
+}
+
+.reading {
+  font-size: clamp(1.75rem, 8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.yours {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* 地図 */
+.map svg {
+  display: block;
+  width: 100%;
+  background: var(--shallow);
+}
+
+.map-main {
+  height: min(26rem, 100vw);
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.map-overview {
+  border-top: 2px solid var(--paper);
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.land {
+  fill: #fff;
+  stroke: #7fa3a8;
+  stroke-width: 0.75px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-overview .land {
+  fill: var(--sea);
+  stroke: var(--sea);
+}
+
+.land.here {
+  fill: var(--sun);
+  stroke: #8a6410;
+}
+
+.pin {
+  fill: var(--ng);
+  stroke: #fff;
+  stroke-width: 0.5;
+}
+
+.pin-hole {
+  fill: #fff;
+}
+
+.pulse {
+  fill: none;
+  stroke: var(--ng);
+  stroke-width: 0.6;
+}
+
+.frame {
+  fill: none;
+  stroke: var(--ng);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-top: 0.5rem;
+}
+
+/* 結果 */
+.result {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.result h1 {
+  font-size: 1.25rem;
+}
+
+.score {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.score strong {
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--sea);
+}
+
+.review {
+  margin-top: 1rem;
+}
+
+.review li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.review small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.review-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.mark {
+  font-weight: 700;
+}
+
+.ok .mark {
+  color: var(--ok);
+}
+
+.ng .mark {
+  color: var(--ng);
+}
+
+footer {
+  margin-top: 3rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
