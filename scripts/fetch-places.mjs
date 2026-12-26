@@ -54,5 +54,7 @@ const lines = rows.flatMap(([city, name, kana]) => {
   }
   return [[city, name, kana, mean(list, 1), mean(list, 0)].join('\t')]
 })
+// 行を消すと次回から取り直せなくなるため、欠けがあれば書き込まずに止める
+if (missing.length) throw new Error(`v2 に位置がない地名: ${missing.join('、')}`)
 writeFileSync(file, ['city\tname\tkana\tlat\tlng', ...lines].join('\n') + '\n')
-console.log(`${lines.length}件を更新。v2 に位置がない地名: ${missing.join('、') || 'なし'}`)
+console.log(`${lines.length}件を更新`)
