@@ -33,7 +33,7 @@ export function App() {
         </p>
         <p>
           位置：
-          <a href="https://github.com/geolonia/japanese-addresses">Geolonia 住所データ</a>（
+          <a href="https://github.com/geolonia/japanese-addresses-v2">Geolonia 住所データ v2</a>（
           <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>
           ）を加工して作成。地図：
           <a href="https://nlftp.mlit.go.jp/ksj/">国土数値情報（行政区域データ）</a>

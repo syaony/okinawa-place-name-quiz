@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "data:fetch": "NODE_USE_ENV_PROXY=1 node scripts/fetch-places.mjs",
     "data": "node scripts/build-data.mjs"
   },
   "dependencies": {

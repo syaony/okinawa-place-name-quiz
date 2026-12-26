@@ -23,8 +23,10 @@ npm run build  # 公開用ファイルを dist/ に作成
 2. `npm run data` を実行します。読みと位置は元データから自動で入ります。
 3. `npm test` で確認します。
 
+位置データを最新にするときは `npm run data:fetch` のあとに `npm run data` を実行します。
+
 ## データの出典
 
 - 読み: 日本郵便の郵便番号データ([posuto](https://github.com/polm/posuto) 2026.12.0 から取得)
-- 位置: [Geolonia 住所データ](https://github.com/geolonia/japanese-addresses)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja))を加工
+- 位置: [Geolonia 住所データ v2](https://github.com/geolonia/japanese-addresses-v2)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)、元データはデジタル庁のアドレス・ベース・レジストリ)を加工
 - 地図: [国土数値情報(行政区域データ)](https://nlftp.mlit.go.jp/ksj/)(国土交通省)を加工した [スマートニュース メディア研究所の地形データ](https://github.com/smartnews-smri/japan-topography)を使用
